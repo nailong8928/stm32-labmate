@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STM32 LabMate — Embedded Lab Calculator &amp; Code Generator</title>
+  <meta name="description" content="Client-side STM32 Timer, PWM, USART Baud Rate, ADC calculator, Canvas waveform visualizer, C code generator (HAL &amp; SPL), and F103 pinout reference." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="6" y="6" width="12" height="12" rx="2" />
+            <rect x="9" y="9" width="6" height="6" />
+            <path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">STM32 LabMate</h1>
+          <p class="brand-sub" data-i18n="app.subtitle">STM32 Lab Calculator, Waveform Viewer &amp; C Code Generator</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="btn-share" class="btn btn-outline" type="button" title="Copy shareable URL with current parameters">
+          <span aria-hidden="true">🔗</span>
+          <span data-i18n="action.share">Share URL</span>
+        </button>
+        <button id="btn-lang" class="btn btn-outline" type="button" aria-label="Switch language">
+          中文
+        </button>
+        <button id="btn-theme" class="btn btn-outline" type="button" aria-label="Toggle dark/light theme">
+          <span id="theme-icon" aria-hidden="true">☀️</span>
+          <span id="theme-label" data-i18n="action.light">Light</span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="tabbar" aria-label="Calculator Modules">
+      <div class="container tabbar-inner" role="tablist">
+        <button class="tab-btn active" role="tab" aria-selected="true" data-tab="timer" id="tab-btn-timer">
+          <span class="tab-badge">TIM</span>
+          <span data-i18n="tab.timer">Timer</span>
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="pwm" id="tab-btn-pwm">
+          <span class="tab-badge">PWM</span>
+          <span data-i18n="tab.pwm">PWM &amp; Wave</span>
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="usart" id="tab-btn-usart">
+          <span class="tab-badge">UART</span>
+          <span data-i18n="tab.usart">USART Baud</span>
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="adc" id="tab-btn-adc">
+          <span class="tab-badge">ADC</span>
+          <span data-i18n="tab.adc">ADC Sampling</span>
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="ref" id="tab-btn-ref">
+          <span class="tab-badge">REF</span>
+          <span data-i18n="tab.ref">F103 Quick Ref</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container main-content">
+    <!-- Timer Panel -->
+    <section id="panel-timer" class="tab-panel active" role="tabpanel" aria-labelledby="tab-btn-timer">
+      <div class="card placeholder-card">
+        <h2 data-i18n="timer.title">Timer PSC / ARR Calculator</h2>
+        <p class="muted" data-i18n="placeholder.step2">Module ready for Step 2 implementation.</p>
+      </div>
+    </section>
+
+    <!-- PWM Panel -->
+    <section id="panel-pwm" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-pwm">
+      <div class="card placeholder-card">
+        <h2 data-i18n="pwm.title">PWM &amp; Waveform Calculator</h2>
+        <p class="muted" data-i18n="placeholder.step3">Module ready for Step 3 implementation.</p>
+      </div>
+    </section>
+
+    <!-- USART Panel -->
+    <section id="panel-usart" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-usart">
+      <div class="card placeholder-card">
+        <h2 data-i18n="usart.title">USART Baud Rate Calculator</h2>
+        <p class="muted" data-i18n="placeholder.step4">Module ready for Step 4 implementation.</p>
+      </div>
+    </section>
+
+    <!-- ADC Panel -->
+    <section id="panel-adc" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-adc">
+      <div class="card placeholder-card">
+        <h2 data-i18n="adc.title">ADC Voltage &amp; Sampling Rate Calculator</h2>
+        <p class="muted" data-i18n="placeholder.step5">Module ready for Step 5 implementation.</p>
+      </div>
+    </section>
+
+    <!-- Quick Reference Panel -->
+    <section id="panel-ref" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-ref">
+      <div class="card placeholder-card">
+        <h2 data-i18n="ref.title">STM32F103 Pinout &amp; Register Quick Reference</h2>
+        <p class="muted" data-i18n="placeholder.step6">Module ready for Step 6 implementation.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p data-i18n="footer.note">100% client-side in your browser · Formulas based on ST RM0008 (STM32F103) &amp; RM0090 (STM32F4)</p>
+      <p class="muted">STM32 LabMate · Syntax Hacks 2026</p>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
