@@ -4,8 +4,8 @@
 
 Built for **Syntax Hacks 2026** by an Electronic Information Engineering student to eliminate tedious manual datasheet math during STM32 microcontroller lab sessions.
 
-- **Live Demo:** `<REPLACE_WITH_YOUR_GITHUB_PAGES_OR_VERCEL_URL>`
-- **Repository:** `<REPLACE_WITH_YOUR_GITHUB_REPO_URL>`
+- **Live Demo:** `https://nailong8928.github.io/stm32-labmate/`
+- **Repository:** `https://github.com/nailong8928/stm32-labmate`
 
 ---
 
@@ -52,7 +52,7 @@ No build tools or `npm install` required.
 
 ```bash
 # 1. Clone the repository
-git clone <REPLACE_WITH_YOUR_GITHUB_REPO_URL>
+git clone https://github.com/nailong8928/stm32-labmate
 cd stm32-labmate
 
 # 2. Start any static HTTP server (Python 3 example)
